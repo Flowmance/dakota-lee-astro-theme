@@ -1,0 +1,19 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { getCollection, render } from "astro:content";
+import Footer from "@/components/shared/Footer.astro";
+import ListProjectsC74158 from "@/components/cms/ListProjectsC74158.astro";
+import Navigation from "@/components/shared/Navigation.astro";
+export async function getStaticPaths() {
+  const entries = await getCollection("projects", (p) => !p.data.draft);
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const all_projects = (await getCollection("projects", (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const list0 = d.related?.length ? d.related.map((id) => all_projects.find((p) => p.id === id)).filter((p) => p !== undefined) : all_projects.filter((p) => p.id !== entry.id).slice(0, 2);
+---
+<Layout route={`/project/${entry.id}`} pageId="666c207cefe0c7bb9dca802e" title={d.title} description={d.title}>
+<div class="page-content" id="Top"><Navigation cls="sticky-navigation" /><div class="hero _2"><div class="container"><div class="max-w-hero"><div class="title-wrapper"><h1 class="display-2 _4">{d.title}</h1></div></div></div></div><div class="section _1" data-w-id="5aa62ab4-3ae0-14e8-49f8-38747c1562d9"><div class="container"><div><div class="project-wrapper"><div class="services-page-grid"><div id="w-node-c5379f6c-cb17-d435-b1c3-33ea43b44f87-9dca802e"><div class="field-label-page">Service</div><p>{d.service}</p></div><div><div><div class="field-label-page">Client</div><p>Siteloom</p></div></div><div><div><div class="field-label-page">Year</div><p>2021</p></div></div></div><div class="margin-50px"><div><img alt="" class={d.image?.src ? "" : "w-dyn-bind-empty"} fetchpriority="high" loading="eager" sizes={d.image?.sizes || undefined} src={d.image?.src} srcset={d.image?.srcset || undefined}/></div></div><div class="margin-50px _2"><img alt="" class={d.image2?.src ? "" : "w-dyn-bind-empty"} fetchpriority="high" loading="eager" sizes={d.image2?.sizes || undefined} src={d.image2?.src} srcset={d.image2?.srcset || undefined}/></div><div class="margin-20px"><div class="w-richtext"><Content /></div></div><div class="margin-50px"><a class="button circle w-button" href="/work">Back to work</a></div></div></div></div></div><div class="section" data-w-id="2b22dfe3-8ffb-9d8e-60cc-d716ede3f3cd"><div class="container"><div class="hero-item-flex _3"><h2 class="display-2 _2">related work</h2></div><div><ListProjectsC74158 items={list0} /></div></div></div><div class="circle-cursor"><div class="circle-overlay"></div></div><Footer cls="footer" /></div>
+</Layout>

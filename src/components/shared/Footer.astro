@@ -1,0 +1,6 @@
+---
+/** Shared on every page: .page-content > .footer (original markup). */
+interface Props { cls?: string }
+const { cls = "footer" } = Astro.props;
+---
+<div class={cls}><div class="container"><div class="hero-item-flex _3 _20px"><h2 class="display-1">©2024</h2></div><div class="copyright-grit"><div class="copyright-flex"><p class="copyright">© This is a <a class="contact-link" href="https://example.com" target="_blank">Flowmance</a> template powered by <a class="contact-link" href="https://astro.build/" target="_blank">Astro</a></p><div class="horizontal-divider _10px"></div><a class="copyright" href="/style-guide">Style Guide</a><div class="horizontal-divider _10px"></div><a class="copyright" href="/licensing">Licensing</a></div></div></div></div>

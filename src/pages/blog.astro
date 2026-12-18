@@ -1,0 +1,12 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import Footer from "@/components/shared/Footer.astro";
+import ListPostsA35b55 from "@/components/cms/ListPostsA35b55.astro";
+import Navigation from "@/components/shared/Navigation.astro";
+const all_posts = (await getCollection("posts", (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const list0 = all_posts.slice(0, 3);
+---
+<Layout route="/blog" title="Blog" description="">
+<div class="page-content" id="Top"><Navigation cls="sticky-navigation" /><div class="hero _2"><div class="container"><div class="max-w-hero"><div class="title-wrapper"><h1 class="display-2">Blog<br/></h1></div></div></div></div><div class="section" id="down"><div class="container"><ListPostsA35b55 items={list0} /></div></div><div class="circle-cursor"><div class="circle-overlay"></div></div><Footer cls="footer" /></div>
+</Layout>

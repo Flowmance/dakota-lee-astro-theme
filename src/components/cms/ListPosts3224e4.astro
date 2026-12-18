@@ -1,0 +1,8 @@
+---
+/** CMS list (posts): the original first item is the template for every entry. */
+import type { CollectionEntry } from "astro:content";
+interface Props { items: CollectionEntry<"posts">[] }
+const { items } = Astro.props;
+---
+<div class="w-dyn-list"><div class="blog-grid-3 w-dyn-items" role="list">{items.map((p, idx) => (<div class="w-dyn-item" role="listitem"><div class="blog-2-columns"><div><div class="flex-project _2"><div class="data-flex"><p class="data-created">{p.data.cardDate}</p><div class="vertical-devider"></div><p class="data-created">{p.data.cardCategory}</p></div><h3 class="blog-title _2">{p.data.title}</h3><div class="margin-60px"><a class="button w-button" href={`/post/${p.id}/`}>Read More</a></div></div></div><a aria-label={p.data.title} class="blog-card w-inline-block" data-w-id="2227ca6b-1a9a-b060-e8f8-9fa0e87fd959" href={`/post/${p.id}/`} style='background-image:url("/assets/cdn/blog-3.webp");opacity:0'></a></div></div>))}</div>{items.length === 0 && (<div class="w-dyn-empty"><div>No items found.</div></div>)}</div>
+

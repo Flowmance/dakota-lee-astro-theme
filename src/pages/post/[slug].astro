@@ -1,0 +1,19 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { getCollection, render } from "astro:content";
+import Footer from "@/components/shared/Footer.astro";
+import ListPosts93d641 from "@/components/cms/ListPosts93d641.astro";
+import Navigation from "@/components/shared/Navigation.astro";
+export async function getStaticPaths() {
+  const entries = await getCollection("posts", (p) => !p.data.draft);
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const all_posts = (await getCollection("posts", (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const list0 = d.related?.length ? d.related.map((id) => all_posts.find((p) => p.id === id)).filter((p) => p !== undefined) : all_posts.filter((p) => p.id !== entry.id).slice(0, 2);
+---
+<Layout route={`/post/${entry.id}`} pageId="666c207cefe0c7bb9dca802b" title={d.title} description={d.title}>
+<div class="page-content" id="Top"><Navigation cls="sticky-navigation" /><div class="hero _2"><div class="container"><div><div class="max-w-hero"><div class="title-wrapper"><h1 class="display-2 _5">{d.title}</h1></div></div></div></div></div><div class="section _1"><div class="container"><div class="blog-richt-text"><div><img alt="" class={d.image?.src ? "" : "w-dyn-bind-empty"} fetchpriority="high" loading="eager" sizes={d.image?.sizes || undefined} src={d.image?.src} srcset={d.image?.srcset || undefined}/><div class="margin-30px"><div class="w-richtext"><Content /></div></div><div class="margin-30px"><a class="button w-button" href="#">Back to blog</a></div></div></div></div></div><div class="section" data-w-id="696b6805-a462-1b9a-e90a-efcc4c94dc53" id="down"><div class="container"><div class="hero-item-flex _3"><h2 class="display-2 _2">Related post</h2></div><ListPosts93d641 items={list0} /></div></div><div class="circle-cursor"><div class="circle-overlay"></div></div><Footer cls="footer" /></div>
+</Layout>

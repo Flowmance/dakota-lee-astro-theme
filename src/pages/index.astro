@@ -1,0 +1,15 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import Footer from "@/components/shared/Footer.astro";
+import ListProjects7a2c88 from "@/components/cms/ListProjects7a2c88.astro";
+import Navigation from "@/components/shared/Navigation.astro";
+import S01Hero from "@/components/sections/home/S01Hero.astro";
+import S02Section from "@/components/sections/home/S02Section.astro";
+import S03Section from "@/components/sections/home/S03Section.astro";
+const all_projects = (await getCollection("projects", (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const list0 = all_projects.slice(0, 6);
+---
+<Layout route="/" title="" description="">
+<div class="page-content" id="Top"><Navigation cls="sticky-navigation" /><S01Hero /><S02Section /><div class="section" data-w-id="a695ea28-97d6-4bcd-71f0-091ef41930ec"><div class="container"><div class="hero-item-flex _3"><h2 class="display-2 _1">my work</h2></div><div><ListProjects7a2c88 items={list0} /></div></div></div><div class="section" data-w-id="a695ea28-97d6-4bcd-71f0-091ef4193102"></div><S03Section /><Footer cls="footer" /><div class="circle-cursor"><div class="circle-overlay"></div></div></div>
+</Layout>

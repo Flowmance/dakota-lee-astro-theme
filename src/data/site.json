@@ -1,0 +1,10 @@
+{
+ "siteId": "666c207cefe0c7bb9dca7fe7",
+ "favicon": "/assets/images/web.png",
+ "touchIcon": "/assets/images/mobile.png",
+ "bodyClass": "",
+ "cms": {
+  "/post/": "posts",
+  "/project/": "projects"
+ }
+}

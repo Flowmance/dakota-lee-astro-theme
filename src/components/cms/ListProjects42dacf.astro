@@ -1,0 +1,8 @@
+---
+/** CMS list (projects): the original first item is the template for every entry. */
+import type { CollectionEntry } from "astro:content";
+interface Props { items: CollectionEntry<"projects">[] }
+const { items } = Astro.props;
+---
+<div class="w-dyn-list"><div class="work-2-grid w-dyn-items" role="list">{items.map((p, idx) => (<div class="w-dyn-item" role="listitem"><div class="work-content" data-w-id="2b22dfe3-8ffb-9d8e-60cc-d716ede3f3d6"><img alt="" class="work-photo" loading="lazy" sizes={(p.data.cards?.["17c46d:work-photo"] ?? Object.entries(p.data.cards ?? {}).find(([k]) => k.endsWith(":work-photo"))?.[1])?.sizes} src={(p.data.cards?.["17c46d:work-photo"] ?? Object.entries(p.data.cards ?? {}).find(([k]) => k.endsWith(":work-photo"))?.[1])?.src} srcset={(p.data.cards?.["17c46d:work-photo"] ?? Object.entries(p.data.cards ?? {}).find(([k]) => k.endsWith(":work-photo"))?.[1])?.srcset}/><a aria-label={p.data.title} class="project-circle w-inline-block" href={`/project/${p.id}/`}><div class="scroll-down-link _2"><img alt="" class="play-showreel _2" loading="lazy" src={(p.data.cards?.["17c46d:play-showreel-_2"] ?? Object.entries(p.data.cards ?? {}).find(([k]) => k.endsWith(":play-showreel-_2"))?.[1])?.src} width="318.5"/></div></a></div></div>))}</div>{items.length === 0 && (<div class="w-dyn-empty"><div>No items found.</div></div>)}</div>
+
