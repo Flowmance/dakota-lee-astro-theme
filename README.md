@@ -66,7 +66,7 @@ On a Mac you can instead double-click `START.command` (the first time: right-cli
 | Blog posts | `/post/<file name>` | `src/pages/post/[slug].astro` + `src/content/posts/` |
 | Projects | `/project/<file name>` | `src/pages/project/[slug].astro` + `src/content/projects/` |
 
-**Shop parts:** the original is a Webflow Ecommerce template. A static Astro site has no shop backend, so the cart opens as an empty cart and "Buy Now" leads to the Contact page. To sell plans online, point those buttons at your checkout (LemonSqueezy, Stripe Payment Links, Snipcart or similar) on the pricing page, and remove the cart from the navigation if you don't need it.
+**Shop parts:** the original is a Webflow Ecommerce template. A static Astro site has no shop backend, so there is no cart and "Buy Now" leads to the Contact page. To sell plans online, point those buttons at your checkout (LemonSqueezy, Stripe Payment Links, Snipcart or similar) on the pricing page.
 
 ## Editing content
 

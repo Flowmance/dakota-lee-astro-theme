@@ -395,20 +395,8 @@ document.querySelectorAll<HTMLElement>(".w-lightbox").forEach((a) => {
   });
 });
 
-/* ---------- Webflow Ecommerce leftovers (no shop backend in a static theme): the cart opens as an empty cart, and
+/* ---------- Webflow Ecommerce leftovers (no shop backend in a static theme):
    "Add to Cart" leads to the contact page (connect your own checkout, see README) ---------- */
-document.querySelectorAll<HTMLElement>(".w-commerce-commercecartwrapper").forEach((cart) => {
-  const panel = cart.querySelector<HTMLElement>(".w-commerce-commercecartcontainerwrapper");
-  if (!panel) return;
-  const show = (on: boolean) => {
-    panel.style.display = on ? "flex" : "none";
-    cart.querySelector(".w-commerce-commercecartopenlink")?.setAttribute("aria-expanded", String(on));
-  };
-  cart.querySelector(".w-commerce-commercecartopenlink")?.addEventListener("click", (e) => { e.preventDefault(); show(true); });
-  cart.querySelectorAll(".w-commerce-commercecartcloselink").forEach((c) => c.addEventListener("click", (e) => { e.preventDefault(); show(false); }));
-  panel.addEventListener("click", (e) => { if (e.target === panel) show(false); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") show(false); });
-});
 document.querySelectorAll<HTMLFormElement>("form.w-commerce-commerceaddtocartform").forEach((f) => {
   f.querySelectorAll<HTMLElement>(".w-commerce-commerceaddtocartoptionpill").forEach((pill, _i, all) =>
     pill.addEventListener("click", () => all.forEach((p) => { const on = p === pill; p.classList.toggle("w--ecommerce-pill-selected", on); p.setAttribute("aria-checked", String(on)); })),
